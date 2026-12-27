@@ -1,0 +1,33 @@
+name: STACKIT Budget Alert
+
+on:
+  schedule:
+    # Täglich um 08:30 UTC (09:30 MEZ / 10:30 MESZ)
+    - cron: '30 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-budget-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: uv einrichten
+        uses: astral-sh/setup-uv@v5
+
+      - name: Budget-Check ausführen
+        env:
+          STACKIT_SERVICE_ACCOUNT_KEY_JSON: ${{ secrets.STACKIT_SERVICE_ACCOUNT_KEY_JSON }}
+          STACKIT_CUSTOMER_ACCOUNT_ID: ${{ secrets.STACKIT_CUSTOMER_ACCOUNT_ID }}
+          STACKIT_ROOT_FOLDER_ID: ${{ secrets.STACKIT_ROOT_FOLDER_ID }}
+          MAILOUT_SMTP_SERVER: ${{ secrets.MAILOUT_SMTP_SERVER }}
+          MAILOUT_SMTP_PORT: "25"
+          MAILOUT_SMTP_USER: ${{ secrets.MAILOUT_SMTP_USER }}
+          MAILOUT_SMTP_PASS: ${{ secrets.MAILOUT_SMTP_PASS }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          DEFAULT_BUDGET_EUR: ${{ vars.DEFAULT_BUDGET_EUR || '500.0' }}
+          TEAM_BUDGETS: ${{ secrets.TEAM_BUDGETS }}
+        run: |
+          uv run stackit_budget_alert.py
