@@ -22,10 +22,10 @@ def get_required_env(name: str) -> str:
 CUSTOMER_ACCOUNT_ID = get_required_env("STACKIT_CUSTOMER_ACCOUNT_ID")
 ROOT_FOLDER_ID = get_required_env("STACKIT_ROOT_FOLDER_ID")
 
-DEFAULT_BUDGET_EUR = float(os.getenv("DEFAULT_BUDGET_EUR", "500.0"))
+DEFAULT_BUDGET_EUR = float(os.getenv("DEFAULT_BUDGET_EUR", "100.0"))
 # Optional: Custom budgets per project name as a JSON string
 # Example: '{"team-a": 1200.0, "team-b": 300.0}'
-TEAM_BUDGETS = json.loads(os.getenv("TEAM_BUDGETS", "{}"))
+TEAM_BUDGETS = json.loads(os.getenv("TEAM_BUDGETS") or "{}")
 
 # --- MAILOUT SMTP CONFIGURATION ---
 SMTP_SERVER = get_required_env("MAILOUT_SMTP_SERVER")
